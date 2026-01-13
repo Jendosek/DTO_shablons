@@ -1,0 +1,78 @@
+@page
+@model DTO_shablons.Pages.StudentProfile
+
+@{
+    ViewData["Title"] = "Профіль студента";
+    string gradeColorClass = Model.Student.AverageGrade >= 90 ? "text-success" : "text-dark";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-info text-white">
+            <h3>Картка студента №@(Model.Student.StudentId)</h3> @* Тегове використання Razor-виразу *@
+        </div>
+        <div class="card-body">
+            
+            <h4 class="card-title">@Model.Student.FullName</h4>
+            <p class="card-text text-muted">Факультет: @Model.Student.Faculty</p>
+            <hr />
+
+            <dl class="row">
+                <dt class="col-sm-4">Дата народження:</dt>
+                <dd class="col-sm-8">
+                    @Model.Student.BirthDate.ToString("dd MMMM yyyy")
+                </dd>
+
+                <dt class="col-sm-4">Зараховано (дата і час):</dt>
+                <dd class="col-sm-8">
+                    @Model.Student.EnrollmentDateTime.ToString("dd.MM.yyyy о HH:mm")
+                </dd>
+
+                <dt class="col-sm-4">Курс:</dt>
+                <dd class="col-sm-8">@Model.Student.Course</dd>
+
+                <dt class="col-sm-4">Середній бал:</dt>
+                <dd class="col-sm-8">
+                    @* Використання змінної з блоку коду зверху *@
+                    <strong class="@gradeColorClass">@Model.Student.AverageGrade</strong>
+                </dd>
+
+                <dt class="col-sm-4">Форма навчання:</dt>
+                <dd class="col-sm-8">
+                    @(Model.Student.IsBudgetStudent ? "Бюджет" : "Контракт")
+                </dd>
+
+                <dt class="col-sm-4">Статус стипендії:</dt>
+                <dd class="col-sm-8">
+                    @if (Model.Student.HasScholarship)
+                    {
+                        <span class="badge bg-success">Отримує стипендію</span>
+                    }
+                    else if (!Model.Student.IsBudgetStudent)
+                    {
+                        <span class="badge bg-warning text-dark">Контракт (не передбачено)</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Стипендія відсутня</span>
+                    }
+                </dd>
+                
+                <dt class="col-sm-4">Статус студента:</dt>
+                <dd class="col-sm-8">
+                     @* Ще один приклад IF *@
+                     @if (Model.Student.IsGraduatingStudent)
+                     {
+                         <div class="alert alert-warning py-1 px-2 d-inline-block">
+                             Випускний курс
+                         </div>
+                     }
+                     else
+                     {
+                         <span>Продовжує навчання</span>
+                     }
+                </dd>
+            </dl>
+        </div>
+    </div>
+</div>
